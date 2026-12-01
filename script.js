@@ -1,3 +1,10 @@
+// Keep the current page visible when the navigation overflows on phones.
+const pageTabs = document.querySelector('.page-tabs');
+const currentPage = pageTabs?.querySelector('[aria-current="page"]');
+if (currentPage && pageTabs.scrollWidth > pageTabs.clientWidth) {
+  pageTabs.scrollLeft = currentPage.getBoundingClientRect().right - pageTabs.getBoundingClientRect().right;
+}
+
 // Full-size event photos, with native dialog focus management and Escape support.
 const photoViewer = document.querySelector('.photo-viewer');
 if (photoViewer) {
